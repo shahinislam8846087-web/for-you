@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Favorite Songs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+    .card {
+      background-color: #1e1e1e;
+      border-radius: 12px;
+      width: 280px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+    }
+    img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    h3 {
+      padding: 10px;
+      font-size: 16px;
+    }
+    a {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      background-color: #ff4b5c;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 0 0 12px 12px;
+    }
+    a:hover {
+      background-color: #ff2a40;
+    }
+  </style>
+</head>
+<body>
+<script>
+const songs = [
+  {link: "https://youtu.be/lQbQCQztgzY?si=zM9_4jFc1Kx7Dicx", title: "Song 1"},
+  {link: "https://youtu.be/S7DxwCNw3y4?si=x0Lpv51HQKmh8GqL", title: "Song 2"},
+  {link: "https://youtu.be/1f18irP--O8?si=lN6vrElZPReNZh11", title: "Song 3"},
+  {link: "https://youtu.be/NJ-RuvVHy3s?si=HFYHCwSyzabOuI8R", title: "Song 4"},
+  {link: "https://youtu.be/FLKxnL7KwHw?si=zr56Oce6tKShfVrq", title: "Song 5"},
+  {link: "https://youtu.be/sK7riqg2mr4?si=syvnlrMjj5Y18Vlh", title: "Song 6"},
+  {link: "https://youtu.be/woIv0NroLRI?si=-8X7AcB1b43d8WUH", title: "Song 7"},
+  {link: "https://youtu.be/hacByYwJ_a4?si=F9X0kV-987LQjnGu", title: "Song 8"},
+  {link: "https://youtu.be/Etkd-07gnxM?si=AML4vLwqQlxraXI0", title: "Song 9"},
+  {link: "https://youtu.be/bwTnn4-ZuH0?si=ULBaIIKjoUnkY8HQ", title: "Song 10"},
+  {link: "https://youtu.be/hMy5za-m5Ew?si=2McsW7b29diBzfbx", title: "Song 11"},
+  {link: "https://youtu.be/fyOo_TvRY-M?si=eychfRLG3vpCDZGc", title: "Song 12"},
+  {link: "https://youtu.be/RVQsBlI35vw?si=AmMJJ0s2qiRFD1X_", title: "Song 13"},
+  {link: "https://youtu.be/JVUQDE8vLxw?si=w2OJocd4cyMSGokA", title: "Song 14"},
+  {link: "https://youtu.be/T8qMKs9Fjtg?si=ZYxmpGpZ-ERTy2er", title: "Song 15"},
+  {link: "https://youtu.be/n54wMGhtzEQ?si=22B-50Ke-uun5CTl", title: "Song 16"},
+  {link: "https://youtu.be/w-6mVudsnZ4?si=hw8QlDMVEpOyvQLq", title: "Song 17"},
+  {link: "https://youtu.be/_QtxBBKoXfs?si=eUlooOQNKDm1PadU", title: "Song 18"},
+  {link: "https://www.youtube.com/watch?v=W1y8blwMLxY&list=RDW1y8blwMLxY&start_radio=1", title: "Song 19"},
+  {link: "https://www.youtube.com/watch?v=69ZNfrH5Slw&list=RD69ZNfrH5Slw&start_radio=1", title: "Song 20"}
+];
+
+songs.forEach(song => {
+  const idMatch = song.link.match(/(?:v=|\.be\/)([a-zA-Z0-9_-]{11})/);
+  if(idMatch){
+    const id = idMatch[1];
+    const card = `
+      <div class="card">
+        <img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="Thumbnail">
+        <h3>🎵 ${song.title}</h3>
+        <a href="${song.link}" target="_blank">▶ Play Now</a>
+      </div>
+    `;
+    document.write(card);
+  }
+});
+</script>
+</body>
+</html>
